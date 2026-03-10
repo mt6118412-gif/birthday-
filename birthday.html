@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎁 Birthday Surprise 🎉</title>
+<style>
+body {
+    margin:0;
+    padding:0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to bottom, #fff0f5, #ffe6f0);
+    text-align: center;
+    overflow: hidden;
+}
+h1 {
+    margin-top: 30px;
+    font-size: 2.2em;
+    color: #d32f2f;
+}
+.gift-box {
+    width: 250px;
+    height: 250px;
+    background: #ff4081;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 2em;
+    cursor: pointer;
+    margin: 80px auto;
+    position: relative;
+    transition: transform 0.3s;
+}
+.gift-box:hover { transform: scale(1.05) rotate(-5deg);}
+button {
+    padding: 15px 30px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 10px;
+    background: #1976d2;
+    color: white;
+    cursor: pointer;
+    margin-top: 20px;
+    display: none;
+}
+.cake, .fun-element, .message-box {
+    display: none;
+    margin: 20px auto;
+    font-size: 2em;
+    color: #1976d2;
+    position: relative;
+}
+.patake {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    animation: firework 1s ease-out forwards;
+}
+@keyframes firework {
+    0% {transform: scale(1) translate(0,0);}
+    100% {transform: scale(2) translate(var(--x), var(--y)); opacity: 0;}
+}
+.fun-emoji {
+    font-size: 3em;
+    position: absolute;
+    animation: floatUp 2s ease-out forwards;
+}
+@keyframes floatUp {
+    0% {transform: translateY(0) rotate(0deg);}
+    100% {transform: translateY(-200px) rotate(360deg); opacity: 0;}
+}
+</style>
+</head>
+<body>
+
+<h1>🎉 Surprise Birthday Gifts! 🎁</h1>
+
+<!-- Gift Box -->
+<div class="gift-box" id="giftBox">Click to Open</div>
+
+<!-- Cake Animation -->
+<div class="cake" id="cake">
+    🎂<br>گلوں کا گلابستہ Cake!
+</div>
+
+<!-- Fun Element -->
+<div class="fun-element" id="funElement">
+    😎🎈 Surprise! کچھ مزے دار Emojis!
+</div>
+
+<!-- Final Birthday Message -->
+<div class="message-box" id="messageBox">
+    🎂 Janamdin Mubarak ho, Yaar! 🎉<br>
+    Umeed hai tera din full masti aur khushi se bhara ho.<br>
+    Har pal tere liye yaadgar ho, aur ye saal tere liye success, laughter aur surprises le aaye.<br>
+    Tu hamesha khush rahe, apne dreams achieve kare, aur har din ek nayi adventure lekar aaye.<br>
+    Aur haan, cake zyada khana mat bhoolna! 🍰😎
+</div>
+
+<button id="nextBtn">Next</button>
+
+<script>
+let stage = 0;
+const giftBox = document.getElementById('giftBox');
+const nextBtn = document.getElementById('nextBtn');
+const cake = document.getElementById('cake');
+const funElement = document.getElementById('funElement');
+const messageBox = document.getElementById('messageBox');
+
+function createPatake(count=15){
+    for(let i=0;i<count;i++){
+        let p = document.createElement('div');
+        p.classList.add('patake');
+        p.style.background = `hsl(${Math.random()*360},100%,50%)`;
+        let angle = Math.random()*360;
+        let distance = 100 + Math.random()*50;
+        p.style.setProperty('--x', `${Math.cos(angle)*distance}px`);
+        p.style.setProperty('--y', `${Math.sin(angle)*distance}px`);
+        document.body.appendChild(p);
+        setTimeout(()=>{p.remove()},1200);
+    }
+}
+
+function createFunEmojis(count=10){
+    const emojis = ['🎉','🎈','😎','🍭','🍬','✨'];
+    for(let i=0;i<count;i++){
+        let e = document.createElement('div');
+        e.classList.add('fun-emoji');
+        e.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+        e.style.left = (Math.random()*70 + 15) + '%';
+        document.body.appendChild(e);
+        setTimeout(()=>{e.remove()},2000);
+    }
+}
+
+giftBox.onclick = function(){
+    stage++;
+    giftBox.style.display = 'none';
+    if(stage === 1){
+        // Gift #1: Cake
+        cake.style.display = 'block';
+        createPatake(20);
+        nextBtn.style.display = 'inline-block';
+    } else if(stage === 2){
+        // Gift #2: Fun emojis/stickers
+        funElement.style.display = 'block';
+        createFunEmojis(15);
+        nextBtn.style.display = 'inline-block';
+    } else if(stage === 3){
+        // Gift #3: Final message
+        messageBox.style.display = 'block';
+        createPatake(30);
+    }
+}
+
+nextBtn.onclick = function(){
+    if(stage === 1){
+        cake.style.display = 'none';
+    } else if(stage === 2){
+        funElement.style.display = 'none';
+    }
+    giftBox.style.display = 'block';
+    nextBtn.style.display = 'none';
+}
+</script>
+
+
+</body>
+</html>
